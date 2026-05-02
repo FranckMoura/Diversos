@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC - Infecto MT</title>
+    <style>
+        /* Estilização seguindo a identidade visual médica (Infecto MT) */
+        :root {
+            --azul-hospitalar: #134d7d;
+            --azul-claro: #f0f7ff;
+            --cor-texto: #333333;
+            --borda: #d1d9e6;
+        }
+
+        .container-imc {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 350px;
+            margin: 20px auto;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 1px solid var(--borda);
+        }
+
+        .container-imc h2 {
+            color: var(--azul-hospitalar);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .campo-grupo {
+            margin-bottom: 15px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--cor-texto);
+            font-size: 14px;
+        }
+
+        .campo-grupo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borda);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+            background-color: var(--azul-claro);
+        }
+
+        .btn-calcular {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--azul-hospitalar);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-calcular:hover {
+            background-color: #0d3a5f;
+        }
+
+        #resultado-caixa {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            display: none; /* Escondido até calcular */
+        }
+
+        .resultado-valor {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+            color: var(--azul-hospitalar);
+        }
+
+        .resultado-status {
+            font-size: 16px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-imc">
+    <h2>Calculadora de IMC</h2>
+    
+    <div class="campo-grupo">
+        <label for="peso">Seu peso (kg)</label>
+        <input type="text" id="peso" placeholder="Ex: 75.0" inputmode="decimal">
+    </div>
+
+    <div class="campo-grupo">
+        <label for="altura">Sua altura (m)</label>
+        <input type="text" id="altura" placeholder="Ex: 1.75" inputmode="decimal">
+    </div>
+
+    <button class="btn-calcular" onclick="calcular()">Calcular Agora</button>
+
+    <div id="resultado-caixa">
+        <span class="resultado-valor" id="imc-valor"></span>
+        <span class="resultado-status" id="imc-status"></span>
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const pesoRaw = document.getElementById('peso').value;
+        const alturaRaw = document.getElementById('altura').value;
+
+        // Limpeza de input (aceita vírgula e converte para ponto)
+        const peso = parseFloat(pesoRaw.replace(',', '.'));
+        const altura = parseFloat(alturaRaw.replace(',', '.'));
+        
+        const caixa = document.getElementById('resultado-caixa');
+        const valorTxt = document.getElementById('imc-valor');
+        const statusTxt = document.getElementById('imc-status');
+
+        if (!peso || !altura || peso <= 0 || altura <= 0) {
+            alert("Por favor, insira valores válidos para peso e altura.");
+            return;
+        }
+
+        const imc = peso / (altura * altura);
+        let status = "";
+        let cor = "";
+
+        if (imc < 18.5) { status = "Abaixo do peso"; cor = "#3182ce"; }
+        else if (imc < 24.9) { status = "Peso normal"; cor = "#38a169"; }
+        else if (imc < 29.9) { status = "Sobrepeso"; cor = "#d69e2e"; }
+        else if (imc < 34.9) { status = "Obesidade Grau I"; cor = "#e53e3e"; }
+        else { status = "Obesidade Grau II ou III"; cor = "#9b2c2c"; }
+
+        // Exibir e formatar
+        caixa.style.display = "block";
+        caixa.style.backgroundColor = "#f8fafc";
+        valorTxt.innerText = imc.toFixed(1);
+        statusTxt.innerText = status;
+        statusTxt.style.color = cor;
+    }
+</script>
+
+</body>
+</html>
